@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-01
+
 ### Added
 
 - First version of the Coway integration, created from the Gladys JavaScript template.
@@ -29,4 +31,5 @@ the notes of the version's GitHub Release.
 
 - Template example code: demo devices, Open-Meteo weather driver, their manifest entries, tests and documentation.
 
-[Unreleased]: https://github.com/prohand/gladys-coway/commits/main
+[Unreleased]: https://github.com/prohand/gladys-coway/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/prohand/gladys-coway/releases/tag/v1.1.0

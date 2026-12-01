@@ -1,6 +1,6 @@
 {
   "name": "gladys-coway",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Coway AIRMEGA air purifiers for Gladys Assistant, through the Coway IoCare cloud.",
   "type": "module",

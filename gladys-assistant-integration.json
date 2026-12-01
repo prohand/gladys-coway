@@ -8,8 +8,8 @@
     "de": "Steuern Sie Ihre Coway-AIRMEGA-Luftreiniger, mit Luftqualität und Filterzustand.",
     "es": "Controle sus purificadores Coway AIRMEGA y siga la calidad del aire y los filtros."
   },
-  "version": "1.0.0",
-  "docker_image": "ghcr.io/prohand/gladys-coway:1.0.0",
+  "version": "1.1.0",
+  "docker_image": "ghcr.io/prohand/gladys-coway:1.1.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/prohand/gladys-coway/main/cover.png",
   "categories": ["environment"],
@@ -180,15 +180,30 @@
           "options": [
             {
               "value": "good",
-              "label": { "en": "Good", "fr": "Bonne", "de": "Gut", "es": "Buena" }
+              "label": {
+                "en": "Good",
+                "fr": "Bonne",
+                "de": "Gut",
+                "es": "Buena"
+              }
             },
             {
               "value": "moderate",
-              "label": { "en": "Moderate", "fr": "Moyenne", "de": "Mäßig", "es": "Moderada" }
+              "label": {
+                "en": "Moderate",
+                "fr": "Moyenne",
+                "de": "Mäßig",
+                "es": "Moderada"
+              }
             },
             {
               "value": "unhealthy",
-              "label": { "en": "Unhealthy", "fr": "Mauvaise", "de": "Schlecht", "es": "Mala" }
+              "label": {
+                "en": "Unhealthy",
+                "fr": "Mauvaise",
+                "de": "Schlecht",
+                "es": "Mala"
+              }
             },
             {
               "value": "very_unhealthy",
@@ -284,7 +299,12 @@
         {
           "key": "filter",
           "type": "multi_select",
-          "label": { "en": "Filter", "fr": "Filtre", "de": "Filter", "es": "Filtro" },
+          "label": {
+            "en": "Filter",
+            "fr": "Filtre",
+            "de": "Filter",
+            "es": "Filtro"
+          },
           "options": [
             {
               "value": "pre_filter",
@@ -330,7 +350,12 @@
         {
           "key": "filter",
           "type": "string",
-          "label": { "en": "Filter", "fr": "Filtre", "de": "Filter", "es": "Filtro" }
+          "label": {
+            "en": "Filter",
+            "fr": "Filtre",
+            "de": "Filter",
+            "es": "Filtro"
+          }
         },
         {
           "key": "remaining",
@@ -373,7 +398,12 @@
         {
           "key": "status",
           "type": "select",
-          "label": { "en": "Status", "fr": "État", "de": "Status", "es": "Estado" },
+          "label": {
+            "en": "Status",
+            "fr": "État",
+            "de": "Status",
+            "es": "Estado"
+          },
           "options": [
             {
               "value": "offline",
@@ -386,7 +416,12 @@
             },
             {
               "value": "online",
-              "label": { "en": "Online", "fr": "En ligne", "de": "Online", "es": "En línea" }
+              "label": {
+                "en": "Online",
+                "fr": "En ligne",
+                "de": "Online",
+                "es": "En línea"
+              }
             }
           ]
         }
@@ -405,7 +440,12 @@
         {
           "key": "status",
           "type": "string",
-          "label": { "en": "Status", "fr": "État", "de": "Status", "es": "Estado" }
+          "label": {
+            "en": "Status",
+            "fr": "État",
+            "de": "Status",
+            "es": "Estado"
+          }
         }
       ]
     }
@@ -512,12 +552,22 @@
         {
           "key": "co2",
           "type": "number",
-          "label": { "en": "CO2 (ppm)", "fr": "CO2 (ppm)", "de": "CO2 (ppm)", "es": "CO2 (ppm)" }
+          "label": {
+            "en": "CO2 (ppm)",
+            "fr": "CO2 (ppm)",
+            "de": "CO2 (ppm)",
+            "es": "CO2 (ppm)"
+          }
         },
         {
           "key": "voc",
           "type": "number",
-          "label": { "en": "VOC", "fr": "COV", "de": "VOC", "es": "COV" }
+          "label": {
+            "en": "VOC",
+            "fr": "COV",
+            "de": "VOC",
+            "es": "COV"
+          }
         },
         {
           "key": "aqi",
@@ -532,7 +582,12 @@
         {
           "key": "online",
           "type": "boolean",
-          "label": { "en": "Online", "fr": "En ligne", "de": "Online", "es": "En línea" }
+          "label": {
+            "en": "Online",
+            "fr": "En ligne",
+            "de": "Online",
+            "es": "En línea"
+          }
         }
       ]
     },
@@ -639,26 +694,59 @@
         {
           "key": "mode",
           "type": "select",
-          "label": { "en": "Mode", "fr": "Mode", "de": "Modus", "es": "Modo" },
+          "label": {
+            "en": "Mode",
+            "fr": "Mode",
+            "de": "Modus",
+            "es": "Modo"
+          },
           "required": true,
           "default": "auto",
           "options": [
             {
               "value": "auto",
-              "label": { "en": "Auto", "fr": "Auto", "de": "Auto", "es": "Auto" }
+              "label": {
+                "en": "Auto",
+                "fr": "Auto",
+                "de": "Auto",
+                "es": "Auto"
+              }
             },
             {
               "value": "night",
-              "label": { "en": "Night", "fr": "Nuit", "de": "Nacht", "es": "Noche" }
+              "label": {
+                "en": "Night",
+                "fr": "Nuit",
+                "de": "Nacht",
+                "es": "Noche"
+              }
             },
-            { "value": "eco", "label": { "en": "Eco", "fr": "Éco", "de": "Eco", "es": "Eco" } },
+            {
+              "value": "eco",
+              "label": {
+                "en": "Eco",
+                "fr": "Éco",
+                "de": "Eco",
+                "es": "Eco"
+              }
+            },
             {
               "value": "rapid",
-              "label": { "en": "Rapid", "fr": "Rapide", "de": "Schnell", "es": "Rápido" }
+              "label": {
+                "en": "Rapid",
+                "fr": "Rapide",
+                "de": "Schnell",
+                "es": "Rápido"
+              }
             },
             {
               "value": "manual",
-              "label": { "en": "Manual", "fr": "Manuel", "de": "Manuell", "es": "Manual" }
+              "label": {
+                "en": "Manual",
+                "fr": "Manuel",
+                "de": "Manuell",
+                "es": "Manual"
+              }
             }
           ]
         }
@@ -667,7 +755,12 @@
         {
           "key": "mode",
           "type": "string",
-          "label": { "en": "Mode", "fr": "Mode", "de": "Modus", "es": "Modo" }
+          "label": {
+            "en": "Mode",
+            "fr": "Mode",
+            "de": "Modus",
+            "es": "Modo"
+          }
         }
       ]
     },
@@ -702,7 +795,12 @@
         {
           "key": "minutes",
           "type": "select",
-          "label": { "en": "Delay", "fr": "Délai", "de": "Verzögerung", "es": "Retraso" },
+          "label": {
+            "en": "Delay",
+            "fr": "Délai",
+            "de": "Verzögerung",
+            "es": "Retraso"
+          },
           "required": true,
           "default": "60",
           "options": [
@@ -717,19 +815,39 @@
             },
             {
               "value": "60",
-              "label": { "en": "1 hour", "fr": "1 heure", "de": "1 Stunde", "es": "1 hora" }
+              "label": {
+                "en": "1 hour",
+                "fr": "1 heure",
+                "de": "1 Stunde",
+                "es": "1 hora"
+              }
             },
             {
               "value": "120",
-              "label": { "en": "2 hours", "fr": "2 heures", "de": "2 Stunden", "es": "2 horas" }
+              "label": {
+                "en": "2 hours",
+                "fr": "2 heures",
+                "de": "2 Stunden",
+                "es": "2 horas"
+              }
             },
             {
               "value": "240",
-              "label": { "en": "4 hours", "fr": "4 heures", "de": "4 Stunden", "es": "4 horas" }
+              "label": {
+                "en": "4 hours",
+                "fr": "4 heures",
+                "de": "4 Stunden",
+                "es": "4 horas"
+              }
             },
             {
               "value": "480",
-              "label": { "en": "8 hours", "fr": "8 heures", "de": "8 Stunden", "es": "8 horas" }
+              "label": {
+                "en": "8 hours",
+                "fr": "8 heures",
+                "de": "8 Stunden",
+                "es": "8 horas"
+              }
             }
           ]
         }
