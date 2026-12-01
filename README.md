@@ -1,8 +1,8 @@
 # Coway
 
-Purificateurs Coway
+Control your Coway AIRMEGA air purifiers from Gladys Assistant and follow the air quality and the filters, through the Coway IoCare cloud (IoCare+ app account).
 
-_Intégration Coway pour Gladys Assistant._
+_Pilotez vos purificateurs d'air Coway AIRMEGA depuis Gladys Assistant._
 
 An external integration for [Gladys Assistant](https://gladysassistant.com), built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`), from the [official JavaScript template](https://github.com/GladysAssistant/integration-template-js).
 

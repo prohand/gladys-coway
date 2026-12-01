@@ -31,16 +31,22 @@ pushing.
 ## Architecture
 
 ```
-index.js                          SDK wiring only: handlers registered before connect()
-src/devices/index.js              registry of the device blueprints + dispatch helpers
-src/devices/<type>.js             one device type per file (buildDevice, onPoll, onSetValue...)
+index.js                          entry point: creates the SDK client, registers the handlers, connects
+src/app.js                        SDK wiring: every handler (scan, setValue, actions, scenes, widgets, config)
+src/service.js                    refresh loop, states, transports, triggers, commands
+src/coway/client.js               Coway IoCare cloud client (Keycloak sign-in, tokens, purifiers, commands)
+src/coway/parse.js                pure parsing of the sign-in pages and purifier payloads
+src/coway/constants.js            endpoints, attribute codes, mode/timer values of the Coway API
+src/devices/purifier.js           the purifier device: features, states, command mapping
+src/devices/index.js              discovery / states / transport payloads for all purifiers
+src/triggers.js                   scene triggers fired on transitions (manifest `scene_triggers`)
 src/scenes.js                     scene action handlers (manifest `scene_actions`)
 src/widgets.js                    dashboard widget handlers (manifest `widgets`)
+src/messages.js                   user-facing texts (en, fr, de, es)
 src/config.js                     DEFAULT_CONFIG (mirrors the manifest defaults) + normalization
-src/weather.js                    example driver (Open-Meteo)
 gladys-assistant-integration.json manifest: name, config_schema, actions, image...
-docs/en.md, docs/fr.md            user documentation, re-hosted by Gladys (mandatory)
-test/                             node --test, against the SDK's fake Gladys (integration-sdk/testing)
+docs/en.md, fr.md, de.md, es.md   user documentation, re-hosted by Gladys (mandatory)
+test/                             node --test, against the SDK's fake Gladys and test/helpers/fakeCoway.js
 .github/scripts/release.mjs       release helpers (manifest bump, changelog), tested in test/
 ```
 

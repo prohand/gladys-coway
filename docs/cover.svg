@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="534" viewBox="0 0 800 534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e8f4fc"/>
+      <stop offset="1" stop-color="#bfe0f5"/>
+    </linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#dde6ee"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <circle cx="640" cy="90" r="190" fill="#ffffff" opacity="0.35"/>
+  <circle cx="110" cy="500" r="150" fill="#0a6bb5" opacity="0.08"/>
+
+  <!-- Clean air flowing out of the purifier -->
+  <g fill="none" stroke="#4fb3e8" stroke-width="7" stroke-linecap="round" opacity="0.85">
+    <path d="M520 120 C 560 80, 610 80, 640 110"/>
+    <path d="M540 95 C 590 45, 660 45, 700 85"/>
+    <path d="M560 70 C 620 15, 710 15, 750 60" opacity="0.6"/>
+  </g>
+
+  <!-- Purifier tower -->
+  <g transform="translate(450 120)">
+    <rect x="0" y="0" width="150" height="330" rx="34" fill="url(#body)" stroke="#9fb3c4" stroke-width="3"/>
+    <rect x="22" y="20" width="106" height="16" rx="8" fill="#c9d6e2"/>
+    <circle cx="75" cy="92" r="38" fill="#ffffff" stroke="#0a6bb5" stroke-width="5"/>
+    <circle cx="75" cy="92" r="26" fill="none" stroke="#3cc48a" stroke-width="8"/>
+    <circle cx="75" cy="92" r="9" fill="#0a6bb5"/>
+    <g stroke="#a9bccd" stroke-width="6" stroke-linecap="round">
+      <line x1="30" y1="160" x2="120" y2="160"/>
+      <line x1="30" y1="182" x2="120" y2="182"/>
+      <line x1="30" y1="204" x2="120" y2="204"/>
+      <line x1="30" y1="226" x2="120" y2="226"/>
+      <line x1="30" y1="248" x2="120" y2="248"/>
+      <line x1="30" y1="270" x2="120" y2="270"/>
+    </g>
+    <rect x="20" y="316" width="110" height="18" rx="9" fill="#7c90a3"/>
+  </g>
+
+  <!-- Particles being captured -->
+  <g fill="#0a6bb5">
+    <circle cx="660" cy="330" r="7" opacity="0.5"/>
+    <circle cx="690" cy="300" r="5" opacity="0.4"/>
+    <circle cx="645" cy="380" r="4" opacity="0.35"/>
+    <circle cx="700" cy="360" r="6" opacity="0.3"/>
+  </g>
+
+  <!-- Title -->
+  <text x="60" y="250" font-family="Helvetica, Arial, sans-serif" font-size="112" font-weight="700" fill="#0a4f8a">Coway</text>
+  <text x="64" y="305" font-family="Helvetica, Arial, sans-serif" font-size="30" fill="#1d6fa8">Air purifiers</text>
+  <text x="64" y="345" font-family="Helvetica, Arial, sans-serif" font-size="24" fill="#4a7393">for Gladys Assistant</text>
+  <rect x="64" y="378" width="120" height="8" rx="4" fill="#3cc48a"/>
+</svg>
