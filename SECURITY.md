@@ -17,7 +17,7 @@ Include, when you can:
 
 - the version of the integration and of Gladys;
 - what an attacker can do, and the steps to reproduce it;
-- the log lines that help (remove tokens, passwords and addresses first).
+- the log lines that help (remove tokens, passwords, e-mail addresses and serial numbers first).
 
 The fix ships as a new version of the integration, and the advisory is published
 once users can update.
@@ -25,6 +25,10 @@ once users can update.
 ## Scope
 
 In scope: the code of this repository and the Docker image it publishes.
+
+The integration stores the e-mail and password of the Coway account in the Gladys
+configuration, and only sends them to the Coway sign-in page (`id.coway.com`).
+It never logs them, nor the Coway tokens.
 
 Out of scope: Gladys Assistant itself (report to
 [GladysAssistant/Gladys](https://github.com/GladysAssistant/Gladys/security)) and

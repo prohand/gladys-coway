@@ -3,177 +3,787 @@
   "type": "device",
   "name": "Coway",
   "description": {
-    "en": "Purificateurs Coway",
-    "fr": "Intégration Coway pour Gladys Assistant.",
-    "de": "Coway-Integration für Gladys Assistant.",
-    "es": "Integración de Coway para Gladys Assistant."
+    "en": "Control your Coway AIRMEGA air purifiers and follow the air quality and filters.",
+    "fr": "Pilotez vos purificateurs d'air Coway AIRMEGA, suivez la qualité de l'air et les filtres.",
+    "de": "Steuern Sie Ihre Coway-AIRMEGA-Luftreiniger, mit Luftqualität und Filterzustand.",
+    "es": "Controle sus purificadores Coway AIRMEGA y siga la calidad del aire y los filtros."
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/prohand/gladys-coway:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/prohand/gladys-coway/main/cover.png",
   "categories": ["environment"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Your Coway account",
+        "fr": "Votre compte Coway",
+        "de": "Ihr Coway-Konto",
+        "es": "Su cuenta Coway"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Enter the e-mail and password you use in the Coway IoCare+ app. Your purifiers must already be set up in the app. Coway blocks an account that signs in too often: keep the refresh interval at one minute or more.",
+        "fr": "Saisissez l'e-mail et le mot de passe utilisés dans l'application Coway IoCare+. Vos purificateurs doivent déjà y être configurés. Coway bloque un compte qui se connecte trop souvent : gardez un intervalle de rafraîchissement d'une minute ou plus.",
+        "de": "Geben Sie die E-Mail und das Passwort der App Coway IoCare+ ein. Ihre Luftreiniger müssen dort bereits eingerichtet sein. Coway sperrt Konten, die sich zu oft anmelden: Lassen Sie das Aktualisierungsintervall bei mindestens einer Minute.",
+        "es": "Introduzca el correo y la contraseña de la app Coway IoCare+. Sus purificadores deben estar ya configurados en ella. Coway bloquea las cuentas que inician sesión demasiado a menudo: mantenga un intervalo de actualización de un minuto o más."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://github.com/prohand/gladys-coway/blob/main/docs/en.md",
+          "label": {
+            "en": "Integration documentation",
+            "fr": "Documentation de l'intégration",
+            "de": "Dokumentation der Integration",
+            "es": "Documentación de la integración"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "username",
+      "type": "string",
+      "label": {
+        "en": "Coway account e-mail",
+        "fr": "E-mail du compte Coway",
+        "de": "E-Mail des Coway-Kontos",
+        "es": "Correo de la cuenta Coway"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "placeholder": {
+        "en": "e.g. me@example.com",
+        "fr": "ex. moi@exemple.fr",
+        "de": "z. B. ich@beispiel.de",
+        "es": "p. ej. yo@ejemplo.es"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Coway account password",
+        "fr": "Mot de passe du compte Coway",
+        "de": "Passwort des Coway-Kontos",
+        "es": "Contraseña de la cuenta Coway"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "required": true
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "key": "skip_password_change",
+      "type": "boolean",
+      "label": {
+        "en": "Skip the password change",
+        "fr": "Ignorer le changement de mot de passe",
+        "de": "Passwortänderung überspringen",
+        "es": "Omitir el cambio de contraseña"
+      },
+      "description": {
+        "en": "Coway asks to change a password older than 60 days. Enabled, the integration answers \"later\" for you.",
+        "fr": "Coway demande de changer un mot de passe de plus de 60 jours. Activé, l'intégration répond « plus tard » pour vous.",
+        "de": "Coway verlangt, ein über 60 Tage altes Passwort zu ändern. Aktiviert, antwortet die Integration für Sie mit „später“.",
+        "es": "Coway pide cambiar una contraseña de más de 60 días. Activado, la integración responde «más tarde» por usted."
+      },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": false
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the purifiers are read from the Coway cloud, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture des purificateurs sur le cloud Coway, en secondes (une minute minimum).",
+        "de": "Wie oft die Luftreiniger aus der Coway-Cloud gelesen werden, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de los purificadores en la nube de Coway, en segundos (un minuto como mínimo)."
       },
       "required": false,
-      "default": 300,
+      "default": 120,
       "min": 60,
       "max": 3600
+    },
+    {
+      "key": "filter_alert_threshold",
+      "type": "number",
+      "label": {
+        "en": "Filter alert threshold (%)",
+        "fr": "Seuil d'alerte des filtres (%)",
+        "de": "Filter-Warnschwelle (%)",
+        "es": "Umbral de alerta de filtros (%)"
+      },
+      "description": {
+        "en": "The \"Filter to replace\" scene trigger fires when a filter falls to this remaining life.",
+        "fr": "Le déclencheur de scène « Filtre à remplacer » se lance quand un filtre descend à cette durée de vie restante.",
+        "de": "Der Szenenauslöser „Filter zu ersetzen“ wird ausgelöst, wenn ein Filter auf diese Restlebensdauer fällt.",
+        "es": "El disparador de escena «Filtro a sustituir» se activa cuando un filtro baja a esta vida útil restante."
+      },
+      "required": false,
+      "default": 10,
+      "min": 0,
+      "max": 100
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "timeout_seconds": 90
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "air_quality_changed",
+      "label": {
+        "en": "Air quality changed",
+        "fr": "Qualité de l'air modifiée",
+        "de": "Luftqualität geändert",
+        "es": "Calidad del aire cambiada"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The indoor air quality grade measured by a purifier changed.",
+        "fr": "La qualité de l'air intérieur mesurée par un purificateur a changé de niveau.",
+        "de": "Die von einem Luftreiniger gemessene Raumluftqualität hat die Stufe gewechselt.",
+        "es": "El nivel de calidad del aire interior medido por un purificador cambió."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Purifier",
+            "fr": "Purificateur",
+            "de": "Luftreiniger",
+            "es": "Purificador"
+          }
         },
         {
-          "key": "target",
+          "key": "grade",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "New air quality",
+            "fr": "Nouvelle qualité de l'air",
+            "de": "Neue Luftqualität",
+            "es": "Nueva calidad del aire"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "good",
+              "label": { "en": "Good", "fr": "Bonne", "de": "Gut", "es": "Buena" }
+            },
+            {
+              "value": "moderate",
+              "label": { "en": "Moderate", "fr": "Moyenne", "de": "Mäßig", "es": "Moderada" }
+            },
+            {
+              "value": "unhealthy",
+              "label": { "en": "Unhealthy", "fr": "Mauvaise", "de": "Schlecht", "es": "Mala" }
+            },
+            {
+              "value": "very_unhealthy",
+              "label": {
+                "en": "Very unhealthy",
+                "fr": "Très mauvaise",
+                "de": "Sehr schlecht",
+                "es": "Muy mala"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "device_name",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Purifier name",
+            "fr": "Nom du purificateur",
+            "de": "Name des Luftreinigers",
+            "es": "Nombre del purificador"
+          }
+        },
+        {
+          "key": "grade",
+          "type": "string",
+          "label": {
+            "en": "Air quality",
+            "fr": "Qualité de l'air",
+            "de": "Luftqualität",
+            "es": "Calidad del aire"
+          }
+        },
+        {
+          "key": "previous_grade",
+          "type": "string",
+          "label": {
+            "en": "Previous air quality",
+            "fr": "Qualité de l'air précédente",
+            "de": "Vorherige Luftqualität",
+            "es": "Calidad del aire anterior"
+          }
+        },
+        {
+          "key": "pm25",
+          "type": "number",
+          "label": {
+            "en": "PM2.5 (µg/m³)",
+            "fr": "PM2.5 (µg/m³)",
+            "de": "PM2.5 (µg/m³)",
+            "es": "PM2.5 (µg/m³)"
+          }
+        },
+        {
+          "key": "pm10",
+          "type": "number",
+          "label": {
+            "en": "PM10 (µg/m³)",
+            "fr": "PM10 (µg/m³)",
+            "de": "PM10 (µg/m³)",
+            "es": "PM10 (µg/m³)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "filter_replacement_due",
+      "label": {
+        "en": "Filter to replace",
+        "fr": "Filtre à remplacer",
+        "de": "Filter zu ersetzen",
+        "es": "Filtro a sustituir"
+      },
+      "description": {
+        "en": "A filter of a purifier fell to the alert threshold of the configuration.",
+        "fr": "Un filtre d'un purificateur est descendu au seuil d'alerte de la configuration.",
+        "de": "Ein Filter eines Luftreinigers ist auf die Warnschwelle der Konfiguration gefallen.",
+        "es": "Un filtro de un purificador bajó al umbral de alerta de la configuración."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Purifier",
+            "fr": "Purificateur",
+            "de": "Luftreiniger",
+            "es": "Purificador"
+          }
+        },
+        {
+          "key": "filter",
+          "type": "multi_select",
+          "label": { "en": "Filter", "fr": "Filtre", "de": "Filter", "es": "Filtro" },
+          "options": [
+            {
+              "value": "pre_filter",
+              "label": {
+                "en": "Pre-filter",
+                "fr": "Préfiltre",
+                "de": "Vorfilter",
+                "es": "Prefiltro"
+              }
+            },
+            {
+              "value": "max2_filter",
+              "label": {
+                "en": "MAX2 filter",
+                "fr": "Filtre MAX2",
+                "de": "MAX2-Filter",
+                "es": "Filtro MAX2"
+              }
+            },
+            {
+              "value": "odor_filter",
+              "label": {
+                "en": "Odor filter",
+                "fr": "Filtre anti-odeurs",
+                "de": "Geruchsfilter",
+                "es": "Filtro antiolores"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "device_name",
+          "type": "string",
+          "label": {
+            "en": "Purifier name",
+            "fr": "Nom du purificateur",
+            "de": "Name des Luftreinigers",
+            "es": "Nombre del purificador"
+          }
+        },
+        {
+          "key": "filter",
+          "type": "string",
+          "label": { "en": "Filter", "fr": "Filtre", "de": "Filter", "es": "Filtro" }
+        },
+        {
+          "key": "remaining",
+          "type": "number",
+          "label": {
+            "en": "Remaining life (%)",
+            "fr": "Durée de vie restante (%)",
+            "de": "Restlebensdauer (%)",
+            "es": "Vida útil restante (%)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "purifier_connection_changed",
+      "label": {
+        "en": "Purifier online or offline",
+        "fr": "Purificateur connecté ou déconnecté",
+        "de": "Luftreiniger online oder offline",
+        "es": "Purificador conectado o desconectado"
+      },
+      "description": {
+        "en": "A purifier lost its connection to the Coway cloud, or came back.",
+        "fr": "Un purificateur a perdu sa connexion au cloud Coway, ou l'a retrouvée.",
+        "de": "Ein Luftreiniger hat die Verbindung zur Coway-Cloud verloren oder wiederhergestellt.",
+        "es": "Un purificador perdió su conexión con la nube de Coway, o la recuperó."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Purifier",
+            "fr": "Purificateur",
+            "de": "Luftreiniger",
+            "es": "Purificador"
+          }
+        },
+        {
+          "key": "status",
+          "type": "select",
+          "label": { "en": "Status", "fr": "État", "de": "Status", "es": "Estado" },
+          "options": [
+            {
+              "value": "offline",
+              "label": {
+                "en": "Offline",
+                "fr": "Hors ligne",
+                "de": "Offline",
+                "es": "Sin conexión"
+              }
+            },
+            {
+              "value": "online",
+              "label": { "en": "Online", "fr": "En ligne", "de": "Online", "es": "En línea" }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "device_name",
+          "type": "string",
+          "label": {
+            "en": "Purifier name",
+            "fr": "Nom du purificateur",
+            "de": "Name des Luftreinigers",
+            "es": "Nombre del purificador"
+          }
+        },
+        {
+          "key": "status",
+          "type": "string",
+          "label": { "en": "Status", "fr": "État", "de": "Status", "es": "Estado" }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_purifiers",
+      "label": {
+        "en": "Refresh the purifiers",
+        "fr": "Actualiser les purificateurs",
+        "de": "Luftreiniger aktualisieren",
+        "es": "Actualizar los purificadores"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Read every purifier from the Coway cloud now.",
+        "fr": "Lit tout de suite tous les purificateurs sur le cloud Coway.",
+        "de": "Liest sofort alle Luftreiniger aus der Coway-Cloud.",
+        "es": "Lee ahora todos los purificadores en la nube de Coway."
+      },
+      "timeout_seconds": 90,
+      "outputs": [
+        {
+          "key": "purifiers",
+          "type": "number",
+          "label": {
+            "en": "Purifiers found",
+            "fr": "Purificateurs trouvés",
+            "de": "Gefundene Luftreiniger",
+            "es": "Purificadores encontrados"
+          }
+        },
+        {
+          "key": "online",
+          "type": "number",
+          "label": {
+            "en": "Purifiers online",
+            "fr": "Purificateurs en ligne",
+            "de": "Luftreiniger online",
+            "es": "Purificadores en línea"
+          }
+        }
+      ]
+    },
+    {
+      "key": "get_air_quality",
+      "label": {
+        "en": "Get the air quality",
+        "fr": "Lire la qualité de l'air",
+        "de": "Luftqualität abrufen",
+        "es": "Obtener la calidad del aire"
+      },
+      "description": {
+        "en": "Latest air quality measured by a purifier, for the next actions.",
+        "fr": "Dernière qualité de l'air mesurée par un purificateur, pour les actions suivantes.",
+        "de": "Zuletzt von einem Luftreiniger gemessene Luftqualität, für die nächsten Aktionen.",
+        "es": "Última calidad del aire medida por un purificador, para las acciones siguientes."
+      },
+      "timeout_seconds": 90,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Purifier",
+            "fr": "Purificateur",
+            "de": "Luftreiniger",
+            "es": "Purificador"
+          },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "grade",
+          "type": "string",
+          "label": {
+            "en": "Air quality",
+            "fr": "Qualité de l'air",
+            "de": "Luftqualität",
+            "es": "Calidad del aire"
+          }
+        },
+        {
+          "key": "pm25",
+          "type": "number",
+          "label": {
+            "en": "PM2.5 (µg/m³)",
+            "fr": "PM2.5 (µg/m³)",
+            "de": "PM2.5 (µg/m³)",
+            "es": "PM2.5 (µg/m³)"
+          }
+        },
+        {
+          "key": "pm10",
+          "type": "number",
+          "label": {
+            "en": "PM10 (µg/m³)",
+            "fr": "PM10 (µg/m³)",
+            "de": "PM10 (µg/m³)",
+            "es": "PM10 (µg/m³)"
+          }
+        },
+        {
+          "key": "co2",
+          "type": "number",
+          "label": { "en": "CO2 (ppm)", "fr": "CO2 (ppm)", "de": "CO2 (ppm)", "es": "CO2 (ppm)" }
+        },
+        {
+          "key": "voc",
+          "type": "number",
+          "label": { "en": "VOC", "fr": "COV", "de": "VOC", "es": "COV" }
+        },
+        {
+          "key": "aqi",
+          "type": "number",
+          "label": {
+            "en": "Air quality index",
+            "fr": "Indice de qualité de l'air",
+            "de": "Luftqualitätsindex",
+            "es": "Índice de calidad del aire"
+          }
+        },
+        {
+          "key": "online",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": { "en": "Online", "fr": "En ligne", "de": "Online", "es": "En línea" }
+        }
+      ]
+    },
+    {
+      "key": "get_filter_status",
+      "label": {
+        "en": "Get the filter status",
+        "fr": "Lire l'état des filtres",
+        "de": "Filterzustand abrufen",
+        "es": "Obtener el estado de los filtros"
+      },
+      "description": {
+        "en": "Remaining life of the filters of a purifier, for the next actions.",
+        "fr": "Durée de vie restante des filtres d'un purificateur, pour les actions suivantes.",
+        "de": "Restlebensdauer der Filter eines Luftreinigers, für die nächsten Aktionen.",
+        "es": "Vida útil restante de los filtros de un purificador, para las acciones siguientes."
+      },
+      "timeout_seconds": 90,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Purifier",
+            "fr": "Purificateur",
+            "de": "Luftreiniger",
+            "es": "Purificador"
+          },
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "key": "pre_filter",
+          "type": "number",
+          "label": {
+            "en": "Pre-filter (%)",
+            "fr": "Préfiltre (%)",
+            "de": "Vorfilter (%)",
+            "es": "Prefiltro (%)"
+          }
+        },
+        {
+          "key": "max2_filter",
+          "type": "number",
+          "label": {
+            "en": "MAX2 filter (%)",
+            "fr": "Filtre MAX2 (%)",
+            "de": "MAX2-Filter (%)",
+            "es": "Filtro MAX2 (%)"
+          }
+        },
+        {
+          "key": "odor_filter",
+          "type": "number",
+          "label": {
+            "en": "Odor filter (%)",
+            "fr": "Filtre anti-odeurs (%)",
+            "de": "Geruchsfilter (%)",
+            "es": "Filtro antiolores (%)"
+          }
+        },
+        {
+          "key": "lowest",
+          "type": "number",
+          "label": {
+            "en": "Most worn filter (%)",
+            "fr": "Filtre le plus usé (%)",
+            "de": "Am stärksten abgenutzter Filter (%)",
+            "es": "Filtro más gastado (%)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "set_mode",
+      "label": {
+        "en": "Set the purifier mode",
+        "fr": "Changer le mode du purificateur",
+        "de": "Luftreiniger-Modus einstellen",
+        "es": "Cambiar el modo del purificador"
+      },
+      "description": {
+        "en": "Switch a purifier to auto, night, eco, rapid or manual mode (turned on if needed).",
+        "fr": "Passe un purificateur en mode auto, nuit, éco, rapide ou manuel (allumé si besoin).",
+        "de": "Schaltet einen Luftreiniger in den Modus Auto, Nacht, Eco, Schnell oder Manuell (bei Bedarf eingeschaltet).",
+        "es": "Pone un purificador en modo auto, noche, eco, rápido o manual (encendido si hace falta)."
+      },
+      "timeout_seconds": 60,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Purifier",
+            "fr": "Purificateur",
+            "de": "Luftreiniger",
+            "es": "Purificador"
+          },
+          "required": true
+        },
+        {
+          "key": "mode",
+          "type": "select",
+          "label": { "en": "Mode", "fr": "Mode", "de": "Modus", "es": "Modo" },
+          "required": true,
+          "default": "auto",
+          "options": [
+            {
+              "value": "auto",
+              "label": { "en": "Auto", "fr": "Auto", "de": "Auto", "es": "Auto" }
+            },
+            {
+              "value": "night",
+              "label": { "en": "Night", "fr": "Nuit", "de": "Nacht", "es": "Noche" }
+            },
+            { "value": "eco", "label": { "en": "Eco", "fr": "Éco", "de": "Eco", "es": "Eco" } },
+            {
+              "value": "rapid",
+              "label": { "en": "Rapid", "fr": "Rapide", "de": "Schnell", "es": "Rápido" }
+            },
+            {
+              "value": "manual",
+              "label": { "en": "Manual", "fr": "Manuel", "de": "Manuell", "es": "Manual" }
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "key": "mode",
+          "type": "string",
+          "label": { "en": "Mode", "fr": "Mode", "de": "Modus", "es": "Modo" }
+        }
+      ]
+    },
+    {
+      "key": "set_off_timer",
+      "label": {
+        "en": "Set the off timer",
+        "fr": "Programmer l'arrêt",
+        "de": "Ausschalttimer einstellen",
+        "es": "Programar el apagado"
+      },
+      "description": {
+        "en": "Turn a purifier off after 1, 2, 4 or 8 hours, or cancel the timer.",
+        "fr": "Éteint un purificateur après 1, 2, 4 ou 8 heures, ou annule la minuterie.",
+        "de": "Schaltet einen Luftreiniger nach 1, 2, 4 oder 8 Stunden aus oder bricht den Timer ab.",
+        "es": "Apaga un purificador tras 1, 2, 4 u 8 horas, o cancela el temporizador."
+      },
+      "timeout_seconds": 60,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Purifier",
+            "fr": "Purificateur",
+            "de": "Luftreiniger",
+            "es": "Purificador"
+          },
+          "required": true
+        },
+        {
+          "key": "minutes",
+          "type": "select",
+          "label": { "en": "Delay", "fr": "Délai", "de": "Verzögerung", "es": "Retraso" },
+          "required": true,
+          "default": "60",
+          "options": [
+            {
+              "value": "0",
+              "label": {
+                "en": "No timer",
+                "fr": "Pas de minuterie",
+                "de": "Kein Timer",
+                "es": "Sin temporizador"
+              }
+            },
+            {
+              "value": "60",
+              "label": { "en": "1 hour", "fr": "1 heure", "de": "1 Stunde", "es": "1 hora" }
+            },
+            {
+              "value": "120",
+              "label": { "en": "2 hours", "fr": "2 heures", "de": "2 Stunden", "es": "2 horas" }
+            },
+            {
+              "value": "240",
+              "label": { "en": "4 hours", "fr": "4 heures", "de": "4 Stunden", "es": "4 horas" }
+            },
+            {
+              "value": "480",
+              "label": { "en": "8 hours", "fr": "8 heures", "de": "8 Stunden", "es": "8 horas" }
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "key": "minutes",
+          "type": "number",
+          "label": {
+            "en": "Minutes before stop",
+            "fr": "Minutes avant l'arrêt",
+            "de": "Minuten bis zum Ausschalten",
+            "es": "Minutos antes del apagado"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "purifier_status",
+      "label": {
+        "en": "Coway purifier",
+        "fr": "Purificateur Coway",
+        "de": "Coway-Luftreiniger",
+        "es": "Purificador Coway"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Air quality, filters, mode and connection of a purifier, with power and mode shortcuts.",
+        "fr": "Qualité de l'air, filtres, mode et connexion d'un purificateur, avec marche/arrêt et modes.",
+        "de": "Luftqualität, Filter, Modus und Verbindung eines Luftreinigers, mit Ein/Aus und Modi.",
+        "es": "Calidad del aire, filtros, modo y conexión de un purificador, con encendido y modos."
+      },
+      "icon": "wind",
+      "settings": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Purifier",
+            "fr": "Purificateur",
+            "de": "Luftreiniger",
+            "es": "Purificador"
+          },
+          "description": {
+            "en": "Empty: the first purifier of the account.",
+            "fr": "Vide : le premier purificateur du compte.",
+            "de": "Leer: der erste Luftreiniger des Kontos.",
+            "es": "Vacío: el primer purificador de la cuenta."
+          }
+        }
+      ],
+      "action_timeout_seconds": 60
     }
   ]
 }
